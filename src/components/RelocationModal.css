@@ -1,0 +1,235 @@
+.relocation-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+
+  background: rgba(5, 5, 5, 0.66);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.relocation-modal {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: min(100%, 560px);
+  max-height: 94dvh;
+  overflow-y: auto;
+  padding: clamp(28px, 5vw, 50px);
+  text-align: center;
+
+  border: 1px solid rgba(218, 183, 103, 0.62);
+  border-radius: 14px;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(179, 139, 61, 0.2),
+      transparent 48%
+    ),
+    linear-gradient(145deg, #211b11, #090807 78%);
+
+  box-shadow:
+    0 25px 90px rgba(0, 0, 0, 0.68),
+    inset 0 0 35px rgba(218, 183, 103, 0.06);
+
+  animation: luxuryEnter 700ms ease both;
+}
+
+.relocation-modal::before {
+  position: absolute;
+  z-index: -1;
+  inset: 8px;
+  border: 1px solid rgba(218, 183, 103, 0.16);
+  border-radius: 8px;
+  content: "";
+  pointer-events: none;
+}
+
+.modal-glow {
+  position: absolute;
+  z-index: -1;
+  top: -110px;
+  left: 50%;
+  width: 280px;
+  height: 220px;
+  border-radius: 50%;
+  background: rgba(210, 169, 83, 0.1);
+  filter: blur(55px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.modal-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-logo {
+  display: block;
+  width: min(180px, 70%);
+  height: auto;
+  max-height: 85px;
+  object-fit: contain;
+}
+
+.gold-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 22px auto 26px;
+  color: #d6b45f;
+  font-size: 13px;
+}
+
+.gold-divider::before,
+.gold-divider::after {
+  width: 42px;
+  height: 1px;
+  background: rgba(214, 180, 95, 0.5);
+  content: "";
+}
+
+.announcement-label {
+  margin: 0 0 14px;
+  color: #d6b45f;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 3px;
+}
+
+.modal-title {
+  margin: 0;
+  color: #f7f0e2;
+  font: normal clamp(36px, 7vw, 50px) / 1.12 Georgia, "Times New Roman", serif;
+}
+
+.modal-title span {
+  display: block;
+  margin-top: 8px;
+  color: #e4c16a;
+  font-size: 0.62em;
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.gold-line {
+  width: 48px;
+  height: 1px;
+  margin: 24px auto;
+  background: #c5a052;
+}
+
+.relocation-heading {
+  margin: 0;
+  color: #f1d99d;
+  font: normal clamp(20px, 4vw, 24px) / 1.35 Georgia, "Times New Roman", serif;
+}
+
+.modal-description {
+  max-width: 390px;
+  margin: 14px auto 0;
+  color: #d0c5b1;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.highlight-message {
+  margin: 23px 0;
+  color: #e6c46f;
+  font: italic 19px / 1.45 Georgia, "Times New Roman", serif;
+}
+
+.closing-message {
+  margin-top: 0;
+}
+
+.modal-footer {
+  margin-top: 28px;
+}
+
+.footer-line {
+  width: 34px;
+  height: 1px;
+  margin: 0 auto 15px;
+  background: rgba(197, 160, 82, 0.7);
+}
+
+.footer-signature {
+  margin: 0;
+  color: #b99b5b;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+@keyframes luxuryEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .relocation-overlay {
+    padding: 12px;
+  }
+
+  .relocation-modal {
+    width: 100%;
+    padding: 30px 22px;
+  }
+
+  .gold-divider {
+    margin: 18px auto 22px;
+  }
+
+  .announcement-label {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+  }
+
+  .modal-description {
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .highlight-message {
+    margin: 19px 0;
+    font-size: 17px;
+  }
+
+  .gold-line {
+    margin: 20px auto;
+  }
+
+  .modal-footer {
+    margin-top: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .relocation-modal {
+    animation: none;
+  }
+}
+.relocation-overlay,
+.relocation-modal {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Internet Explorer and Edge */
+}
+
+.relocation-overlay::-webkit-scrollbar,
+.relocation-modal::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, and newer Edge */
+}

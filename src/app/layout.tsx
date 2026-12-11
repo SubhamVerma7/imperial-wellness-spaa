@@ -6,6 +6,7 @@ import Footer from "@/components/layout/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import RelocationModal from "@/components/RelocationModal";
 
 const headingFont = Cormorant_Garamond({
   variable: "--font-cormorant",
@@ -40,10 +41,11 @@ export default function RootLayout({
       <body className={`${headingFont.variable} ${bodyFont.variable}`}>
         <Header />
         {children}
+        <RelocationModal />
         <WhatsAppFloat />
         <Footer />
-          <Analytics />
-           <SpeedInsights />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
